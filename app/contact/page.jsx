@@ -30,37 +30,71 @@ export default function ContactForm() {
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   setIsSubmitting(true);
+  //   setSubmitStatus(null);
+  //   setErrorMessage("");
+
+  //   try {
+  //     // Simple validation: no empty fields
+  //     for (const key in formData) {
+  //       if (!formData[key].trim()) {
+  //         throw new Error(`Field "${key}" cannot be empty`);
+  //       }
+  //     }
+
+  //     const response = await fetch("/api/contact", {
+  //       method: "POST",
+  //       headers: { "Content-Type": "application/json" },
+  //       body: JSON.stringify(formData),
+  //     });
+
+  //     let result;
+  //     try {
+  //       result = await response.json();
+  //     } catch (jsonError) {
+  //       throw new Error(
+  //         `Invalid JSON response from server: ${jsonError.message}`
+  //       );
+  //     }
+
+  //     if (response.ok && result.success) {
+  //       setSubmitStatus("success");
+  //       setFormData({
+  //         name: "",
+  //         email: "",
+  //         whatsapp: "",
+  //         subject: "",
+  //         message: "",
+  //       });
+  //     } else {
+  //       throw new Error(result.error || "Failed to submit form");
+  //     }
+  //   } catch (error) {
+  //     console.error("Form submission error:", error);
+  //     setSubmitStatus("error");
+  //     setErrorMessage(error.message);
+  //   } finally {
+  //     setIsSubmitting(false);
+  //   }
+  // };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-    setErrorMessage("");
 
     try {
-      // Simple validation: no empty fields
-      for (const key in formData) {
-        if (!formData[key].trim()) {
-          throw new Error(`Field "${key}" cannot be empty`);
-        }
-      }
-
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/send", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+        },
         body: JSON.stringify(formData),
       });
 
-      let result;
-      try {
-        result = await response.json();
-      } catch (jsonError) {
-        throw new Error(
-          `Invalid JSON response from server: ${jsonError.message}`
-        );
-      }
+      const data = await response.json();
 
-      if (response.ok && result.success) {
-        setSubmitStatus("success");
+      if (data.success) {
         setFormData({
           name: "",
           email: "",
@@ -69,14 +103,13 @@ export default function ContactForm() {
           message: "",
         });
       } else {
-        throw new Error(result.error || "Failed to submit form");
+        console.error("Error response:", data);
+        throw new Error(data.message || "Failed to send message");
       }
-    } catch (error) {
-      console.error("Form submission error:", error);
+    } catch (err) {
+      console.error("Submission error:", err);
       setSubmitStatus("error");
-      setErrorMessage(error.message);
-    } finally {
-      setIsSubmitting(false);
+      setErrorMessage(err.message);
     }
   };
 
