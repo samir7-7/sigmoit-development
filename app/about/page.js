@@ -186,7 +186,7 @@ function route() {
                     </a>
                   </div>
                 </div>
-                <div
+                {/* <div
                   className="team-card bg-[#24a556] w-[14rem] h-[18rem] duration-300 ease-out 
                 hover:shadow-xl rounded-sm flex flex-col items-center justify-center relative"
                   style={{
@@ -240,7 +240,7 @@ function route() {
                       <FaFacebook className="cursor-pointer hover:text-[#24a556]" />
                     </a>
                   </div>
-                </div>
+                </div> */}
               </div>
             </div>
           </div>
