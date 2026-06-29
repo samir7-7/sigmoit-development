@@ -14,7 +14,7 @@ function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <div className="w-[90vw] rounded-xl fixed bg-white px-6 py-5 justify-self-center mt-6 shadow-lg z-[9999]">
+    <div className="w-[90vw] rounded-xl fixed bg-white px-6  text-black py-5 justify-self-center mt-6 shadow-lg z-[9999]">
       <nav className="flex justify-between items-center">
         {/* Logo */}
         <Link href={"/"}>
@@ -32,17 +32,17 @@ function Navbar() {
         <div className={`${rajdhani.className} hidden md:block`}>
           <ul className="flex gap-10 text-xl">
             <Link href={"/"}>
-              <li className="cursor-pointer">Home</li>
+              <li className="cursor-pointer hover:text-[#24a556]">Home</li>
             </Link>
             <Link href={"/#services"}>
-              <li className="cursor-pointer">Services</li>
+              <li className="cursor-pointer hover:text-[#24a556]">Services</li>
             </Link>
 
             <Link href={"/about"}>
-              <li className="cursor-pointer">About</li>
+              <li className="cursor-pointer hover:text-[#24a556]">About</li>
             </Link>
             <Link href={"/contact"}>
-              <li className="cursor-pointer">Contact</li>
+              <li className="cursor-pointer hover:text-[#24a556]">Contact</li>
             </Link>
           </ul>
         </div>
